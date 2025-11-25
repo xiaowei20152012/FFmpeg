@@ -20,6 +20,7 @@
 
 #include "libavutil/dns_cache.h"
 #include "libavutil/time.h"
+#if CONFIG_NETWORK
 #include "libavformat/network.h"
 
 #if HAVE_PTHREADS
@@ -227,3 +228,24 @@ int add_dns_cache_entry(const char *uri, struct addrinfo *cur_ai, int64_t timeou
 fail:
     return -1;
 }
+
+#else /* CONFIG_NETWORK */
+
+// Stub implementations when network is disabled
+DnsCacheEntry *get_dns_cache_reference(const char *uri) {
+    return NULL;
+}
+
+int release_dns_cache_reference(const char *uri, DnsCacheEntry **p_entry) {
+    return 0;
+}
+
+int remove_dns_cache_entry(const char *uri) {
+    return 0;
+}
+
+int add_dns_cache_entry(const char *uri, struct addrinfo *cur_ai, int64_t timeout) {
+    return 0;
+}
+
+#endif /* CONFIG_NETWORK */

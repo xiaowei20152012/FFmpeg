@@ -81,13 +81,13 @@ av_cold void ff_h264dsp_init_aarch64(H264DSPContext *c, const int bit_depth,
         if (chroma_format_idc <= 1)
         c->h264_h_loop_filter_chroma = ff_h264_h_loop_filter_chroma_neon;
 
-        c->weight_h264_pixels_tab[0] = ff_weight_h264_pixels_16_neon;
-        c->weight_h264_pixels_tab[1] = ff_weight_h264_pixels_8_neon;
-        c->weight_h264_pixels_tab[2] = ff_weight_h264_pixels_4_neon;
+        c->weight_h264_pixels_tab[0] = (h264_weight_func)ff_weight_h264_pixels_16_neon;
+        c->weight_h264_pixels_tab[1] = (h264_weight_func)ff_weight_h264_pixels_8_neon;
+        c->weight_h264_pixels_tab[2] = (h264_weight_func)ff_weight_h264_pixels_4_neon;
 
-        c->biweight_h264_pixels_tab[0] = ff_biweight_h264_pixels_16_neon;
-        c->biweight_h264_pixels_tab[1] = ff_biweight_h264_pixels_8_neon;
-        c->biweight_h264_pixels_tab[2] = ff_biweight_h264_pixels_4_neon;
+        c->biweight_h264_pixels_tab[0] = (h264_biweight_func)ff_biweight_h264_pixels_16_neon;
+        c->biweight_h264_pixels_tab[1] = (h264_biweight_func)ff_biweight_h264_pixels_8_neon;
+        c->biweight_h264_pixels_tab[2] = (h264_biweight_func)ff_biweight_h264_pixels_4_neon;
 
         c->h264_idct_add        = ff_h264_idct_add_neon;
         c->h264_idct_dc_add     = ff_h264_idct_dc_add_neon;

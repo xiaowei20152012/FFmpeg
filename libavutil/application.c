@@ -19,7 +19,9 @@
  */
 
 #include "application.h"
+#if CONFIG_NETWORK
 #include "libavformat/network.h"
+#endif
 #include "libavutil/avstring.h"
 
 void av_application_on_io_traffic(AVApplicationContext *h, AVAppIOTraffic *event);
@@ -151,6 +153,7 @@ int av_application_on_tcp_will_open(AVApplicationContext *h)
 // only callback returns error
 int av_application_on_tcp_did_open(AVApplicationContext *h, int error, int fd, AVAppTcpIOControl *control)
 {
+#if CONFIG_NETWORK
     struct sockaddr_storage so_stg;
     int       ret = 0;
     socklen_t so_len = sizeof(so_stg);
@@ -187,6 +190,9 @@ int av_application_on_tcp_did_open(AVApplicationContext *h, int error, int fd, A
     }
 
     return h->func_on_app_event(h, AVAPP_CTRL_DID_TCP_OPEN, (void *)control, sizeof(AVAppTcpIOControl));
+#else
+    return 0;
+#endif
 }
 
 void av_application_on_async_statistic(AVApplicationContext *h, AVAppAsyncStatistic *statistic)
