@@ -11,5 +11,9 @@
 
    We hope you will like this release as much as we enjoyed working on it, and
    as usual, if you have any questions about it, or any FFmpeg related topic,
+<<<<<<< HEAD
    feel free to join us on the #ffmpeg IRC channel (on irc.libera.chat) or ask
+=======
+   feel free to join us on the #ffmpeg IRC channel (on irc.freenode.net) or ask
+>>>>>>> dev-4.0
    on the mailing-lists.

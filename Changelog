@@ -1131,7 +1131,6 @@ version 4.1:
 - (a)graphmonitor filter
 - yadif_cuda filter
 
-
 version 4.0:
 - Bitstream filters for editing metadata in H.264, HEVC and MPEG-2 streams
 - Dropped support for OpenJPEG versions 2.0 and below. Using OpenJPEG now
